@@ -13,7 +13,7 @@ public class MaxAreaHistogram {
                 s.pop();
             }
             if(s.empty()){
-                nsl[i] = i;
+                nsl[i] = -1;
             }
             else{
                 nsl[i] = s.peek();
@@ -23,20 +23,29 @@ public class MaxAreaHistogram {
 
         // next smaller right
         s = new Stack<>();
-        for(int i=arr.length-1;i<=0;i--){
+        for(int i=arr.length-1;i>=0;i--){
             while (!s.empty() && arr[s.peek()]>=arr[i]) {
                 s.pop();
             }
             if(s.empty()){
-                nsr[i] = i;
+                nsr[i] = arr.length;
             }
             else{
                 nsr[i] = s.peek();
             }
             s.push(i);
         }
+
+
+        for(int i=0;i<arr.length;i++){
+            int currArea = arr[i]*(nsr[i]-nsl[i]-1);      // currAr = height*width
+            maxArea = Math.max(maxArea, currArea);
+        }
+        return maxArea;
     }
     public static void main(String[] args) {
         int arr[] = {2,1,5,6,2,3};
+
+        System.out.println(maxArea(arr));
     }
 }
